@@ -1,5 +1,9 @@
 # GeePrivacySafeguards
 
+**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
+Run `bash scripts/test.sh` for the nine privacy checks.
+Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+
 A reader can inspect suggested topics and leave without sending a question. The browser gets a single-use
 ticket for the reviewed choices. Only an explicit confirmation of the same choices releases a public selection.
 
