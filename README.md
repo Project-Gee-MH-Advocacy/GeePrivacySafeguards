@@ -1,16 +1,26 @@
 # GeePrivacySafeguards
 
-**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
-Run `bash scripts/test.sh` for the nine privacy checks.
-Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Data boundaries](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/data-boundaries.md)
 
-A reader can inspect suggested topics and leave without sending a question. The browser gets a single-use
-ticket for the reviewed choices. Only an explicit confirmation of the same choices releases a public selection.
+Review a selection in the browser, confirm it once and discard it on any edit. The JavaScript module
+validates the four public fields and counts outcomes in memory. The caller decides what to do with the
+approved selection. The module itself makes no network requests.
 
 [Try it locally](#2-run-the-checks) · [Use the gate](#3-connect-a-review) ·
 [Count outcomes](#4-count-each-attempt) · [Change the contract](#5-review-and-recovery)
 
+> **Local verification** · Run `bash scripts/test.sh` with Node.js 24 for the nine privacy checks.
+>
+> GitHub Actions is paused. Record the revision, commands and results in your review.
+> Keep Actions disabled until the owner explicitly resumes it.
+
 ## 1. What crosses the boundary
+
+In the [source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication),
+**Show sources** confirms a ticket and filters four links locally. The diagram below describes a separate
+integration with a simulated recipient. On [ProjectGee.com](https://projectgee.com/rights/how-it-works),
+**Send** can use AI immediately for an eligible topic. Turning on **Customize topics and answer style before
+sending** adds a review step.
 
 ```mermaid
 flowchart TD
