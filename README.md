@@ -17,22 +17,24 @@ approved selection. The module itself makes no network requests.
 ## 1. What crosses the boundary
 
 In the [source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication),
-**Show sources** confirms a ticket and filters four links locally. The diagram below describes a separate
-integration with a simulated recipient. On [ProjectGee.com](https://projectgee.com/rights/how-it-works),
+**Show sources** confirms a ticket and filters four links locally. The diagram also shows
+a separate simulated recipient. On [ProjectGee.com](https://projectgee.com/rights/how-it-works),
 **Send** can use AI immediately for an eligible topic. Turning on **Customize topics and answer style before
 sending** adds a review step.
 
 ```mermaid
 flowchart TD
-    accTitle: Two independent checks on a public selection
-    accDescr: Review creates a one-use ticket. Only unchanged choices pass. The recipient checks its own catalogue.
-    A["Review public choices"] --> B["Keep ticket in memory"]
-    B --> C{"Confirm unchanged choices?"}
-    C -->|No| D["Keep local help"]
-    C -->|Yes| E["Release four public fields"]
-    E --> F{"Recipient permits them?"}
-    F -->|No| D
-    F -->|Yes| G["Allow public lookup"]
+    accTitle: One ticket and two possible consumers
+    accDescr: Approval releases only four fields. A local filter stays in the page. A simulated recipient validates the selection again.
+    A["Preview a selection"] --> B["Hold one ticket in memory"]
+    B -->|Edit or clear| C["Revoke ticket"]
+    B -->|Confirm| D{"Same ticket and choices?"}
+    D -->|No| E["Keep local help"]
+    D -->|Yes| F["Copy four fields once"]
+    F -->|Source finder| G["Filter four local links"]
+    F -->|Simulation| H{"Recipient allows selection?"}
+    H -->|No| E
+    H -->|Yes| I["Simulate a lookup"]
 ```
 
 [The module](src/privacy.mjs) validates choices and counts outcomes in memory.
@@ -102,6 +104,13 @@ If any check fails, keep local guidance and support links available. Never retry
 Create one `createAttemptCounters()` instance per view lifetime. Call `start()` before local routing,
 then again for a confirmed Send. A status check, selection review, duplicate click or internal retry adds no start.
 Share one returned handle across callbacks for the same attempt.
+
+The [source finder guide](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/src/guide.mjs)
+illustrates the difference between a ticket and an attempt. **Form 7** opens a review. Cancel it before
+seeing sources and the attempt ends as `cancelled`. **Form 7 or Form 11?** returns a useful clarification.
+That attempt ends as `ready` when the choices appear. Closing the choices discards them without changing
+the totals. The guide ignores a second click on the cleared field before it can start another attempt.
+The caller handles duplicate submissions. The counter handles duplicate endings.
 
 - `finish('ready')` marks an accepted answer or clarification. Use `unavailable` when no supported reply is available.
 - Record `cancelled` on clearing or replacement, `timed_out` at the deadline and `interrupted` on connection loss
