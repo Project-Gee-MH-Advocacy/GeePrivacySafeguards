@@ -70,9 +70,9 @@ unique approved values. Use plain data records and dense arrays from the current
 | style  | An approved choice among `next`, `plain`, `words` and `written`       |
 | tally  | Boolean only. Present an unchecked preference by default              |
 
-1. Call `preview(selection)` when the review opens. A fresh preview revokes the previous one, even if invalid.
+1. Call `preview(selection)` when the review opens. Opening a new review revokes the prior ticket, even if the new selection is invalid.
    An invalid review returns `null`. Keep a valid ticket in the view's memory.
-2. On any edit, dismissal, history change, clear or expiry, call `clear()`. Require another preview even if the
+2. On any edit, dismissal, history change, clear or expiry, call `clear()`. Require a fresh review even if the
    reader restores earlier values. Replace the gate on a catalogue change.
 3. On Send, pass the ticket and the current visible choices to `confirm`. The matching ticket is consumed
    even if the choices changed. A mismatch, extra field, invalid ticket or repeated confirmation returns `null`.
@@ -86,7 +86,7 @@ If any check fails, keep local guidance and support links available. Never retry
 ## 4. Count each attempt
 
 Create one `createAttemptCounters()` instance per view lifetime. Call `start()` before local routing,
-then again for a confirmed Send. A status check, preview, duplicate click or internal retry adds no start.
+then again for a confirmed Send. A status check, selection review, duplicate click or internal retry adds no start.
 Share one returned handle across callbacks for the same attempt.
 
 - `finish('ready')` marks an accepted answer or clarification. Use `unavailable` when no supported reply is available.
