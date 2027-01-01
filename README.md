@@ -6,8 +6,9 @@ Review a selection in the browser, confirm it once and discard it on any edit. T
 validates the four public fields and counts outcomes in memory. The caller decides what to do with the
 approved selection. The module itself makes no network requests.
 
-[Try it locally](#2-run-the-checks) · [Use the gate](#3-connect-a-review) ·
-[Count outcomes](#4-count-each-attempt) · [Change the contract](#5-review-and-recovery)
+[What gets shared](#1-what-crosses-the-boundary) · [Run the checks](#2-run-the-checks) ·
+[Connect a review](#3-connect-a-review) · [Count outcomes](#4-count-each-attempt) ·
+[Review and recovery](#5-review-and-recovery)
 
 > **Local verification** · Run `bash scripts/test.sh` with Node.js 24 for the nine privacy checks.
 >
