@@ -1,6 +1,6 @@
 # GeePrivacySafeguards
 
-[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Data boundaries](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/architecture/data-boundaries.md)
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme) · [Data boundaries](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/architecture/data-boundaries.md)
 
 Review a selection in the browser, confirm it once and discard it on any edit. The JavaScript module
 validates the four public fields and counts outcomes in memory. The caller decides what to do with the
@@ -125,8 +125,8 @@ An exporter must avoid counting the same cumulative snapshot twice.
 
 ## 5. Review and recovery
 
-Follow the [privacy contract](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/examples/GeePrivacySafeguards.md)
-and [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/standards/engineering.md).
+Follow the [privacy contract](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/examples/GeePrivacySafeguards.md)
+and [engineering standards](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/standards/engineering.md).
 Before adding a style or field, test valid requests, old consumers, extra fields, replay and consent withdrawal.
 If legitimate selections fail, check the two catalogue editions first. Restore a compatible pair, invalidate
 old tickets and rerun the synthetic tests. Report issues with synthetic inputs and the affected commit only.
