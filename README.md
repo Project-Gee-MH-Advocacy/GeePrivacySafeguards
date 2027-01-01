@@ -80,12 +80,14 @@ JS
 Expect a silent exit. The gate copies the policy on creation. Each list must be nonempty and contain
 unique approved values. Use plain data records and dense arrays from the current JavaScript environment.
 
-| Field  | Selection rule                                                        |
-| ------ | --------------------------------------------------------------------- |
-| intent | One integer from 0 through 8 in the intent list                       |
-| topics | One to eight distinct approved integers from 0 through 9999, in order |
-| style  | An approved choice among `next`, `plain`, `words` and `written`       |
-| tally  | Boolean only. Present an unchecked preference by default              |
+- **Field** — intent
+  - **Selection rule** — One integer from 0 through 8 in the intent list
+- **Field** — topics
+  - **Selection rule** — One to eight distinct approved integers from 0 through 9999, in order
+- **Field** — style
+  - **Selection rule** — An approved choice among `next`, `plain`, `words` and `written`
+- **Field** — tally
+  - **Selection rule** — Boolean only. Present an unchecked preference by default
 
 1. Call `preview(selection)` when the review opens. Opening a new review revokes the prior ticket, even if the new selection is invalid.
    An invalid review returns `null`. Keep a valid ticket in the view's memory.
